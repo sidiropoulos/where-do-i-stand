@@ -69,13 +69,21 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.04; letter-spacing: -
 .court { grid-area: court; }
 .notes { grid-area: notes; min-width: 0; }
 
-.row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); align-items: center; gap: 0.6rem; margin-bottom: 0.7rem; }
-.lab { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
-.seg { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.seg button, .go { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.03em; line-height: 1; padding: 0.55rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--soft); cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
-.seg button:hover, .go:hover { color: var(--ink); border-color: var(--soft); }
-.seg button[aria-pressed="true"], .go { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.go:hover { color: var(--paper); opacity: 0.85; }
+.bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.6rem 0.8rem; }
+.pick { flex: 1 1 12rem; min-width: 0; display: grid; gap: 0.35rem; }
+.pick select { width: 100%; font-family: var(--sans); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%238a9692' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.7rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.6rem 2.2rem 0.6rem 0.85rem; appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis; }
+.pick select:hover { border-color: var(--soft); }
+.pick select:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
+.opts { display: flex; flex-wrap: wrap; gap: 0.55rem 1.1rem; margin-top: 0.8rem; }
+.opt { display: inline-flex; align-items: center; gap: 0.5rem; }
+.lab { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+/* a segmented control: one outline, the chosen half filled */
+.seg { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.seg button { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.02em; line-height: 1; padding: 0.48rem 0.7rem; border: 0; border-radius: 999px; background: transparent; color: var(--soft); cursor: pointer; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.go { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.03em; line-height: 1; padding: 0.55rem 0.85rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
+.go:hover { opacity: 0.85; }
 button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
 
 .stage svg { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -110,6 +118,13 @@ button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
 #court .net { stroke: var(--kit); stroke-width: 2.2; stroke-linecap: round; }
 #court .side { font-family: var(--mono); font-size: 6px; letter-spacing: 0.14em; fill: #fff; opacity: 0.85; }
 #court .shade { fill: url(#shade); transition: opacity 0.4s; }
+#court .zn { fill-opacity: 0.85; animation: appear 0.5s 0.35s both; transition: opacity 0.2s; }
+#court .zn-p4 { fill: var(--sage); }
+#court .zn-m { fill: var(--lilac); }
+#court .zn-p2, #court .zn-p1 { fill: #fff; fill-opacity: 0.55; }
+#court .zn-l { fill: var(--straw); }
+#court .zn-p6 { fill: var(--aegean); }
+#court .picking .zn:not(.sel) { opacity: 0.3; }
 #court .trail { stroke: var(--kit); stroke-width: 0.8; stroke-dasharray: 1.5 2.5; stroke-linecap: round; opacity: 0.45; }
 #court .start { fill: none; stroke: var(--kit); stroke-width: 0.7; opacity: 0.4; }
 #court .shot { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; opacity: 0.9; animation: appear 0.5s 0.35s both; }
@@ -128,6 +143,12 @@ button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
 #court .hands { fill: #fff; stroke: var(--kit); stroke-width: 0.8; opacity: 0; transition: opacity 0.3s 0.4s; }
 #court .blk .hands { opacity: 1; }
 #court .hid { opacity: 0; pointer-events: none; }
+#court .spot { cursor: pointer; }
+#court .spot .hit { fill: transparent; }
+#court .spot .ring { fill: none; stroke: #fff; stroke-width: 0.9; stroke-dasharray: 2 2; opacity: 0.55; }
+#court .spot text { font-family: var(--mono); font-size: 6px; fill: #fff; opacity: 0.7; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#court .spot:hover .ring { opacity: 1; }
+#court .spot.on { display: none; }
 #court .them circle { fill: #fff; stroke: var(--kit); stroke-width: 0.8; }
 #court .ball circle { fill: #fff; stroke: var(--kit); stroke-width: 0.9; }
 #court .gone { opacity: 0; }
@@ -142,7 +163,7 @@ button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
 .ghead h2 { margin: 0; font-size: inherit; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .ghead p { margin: 0; }
 .cards { display: grid; gap: var(--gap); }
-.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { font-size: 0.95rem; }
 .card h3 { font-size: 1.05rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.3rem; }
 .card p { margin: 0; color: var(--soft); max-width: 46ch; }
@@ -156,15 +177,18 @@ button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   #court .tok, #court .them, #court .ball, #court .hands { transition: none; }
-  #court .shot { animation: none; }
+  #court .shot, #court .zn { animation: none; }
 }
 
 /* ---------- small screens: controls, then the court, then the jobs */
 @media (max-width: 52rem) {
   .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "court" "notes"; grid-template-rows: auto; }
   .court { max-width: 26rem; width: 100%; margin: 0 auto; }
-  .cards.three { grid-template-columns: 1fr; }
+  .cards.four { grid-template-columns: 1fr; }
+}
+@media (min-width: 52.01rem) and (max-width: 64rem) {
+  .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 26rem) {
-  .row { grid-template-columns: 1fr; gap: 0.3rem; }
+  .seg button { padding: 0.48rem 0.58rem; }
 }
