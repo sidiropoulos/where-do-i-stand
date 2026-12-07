@@ -1,6 +1,6 @@
-# volleyball-defence
+# where-do-i-stand
 
-An interactive playbook for team defence: where each of the six stands against every attack, and on free balls.
+An interactive volleyball playbook: where each of the six of us stands in defence, on free balls and in hitter cover. With a quiz.
 
 A single static page with no build step, in the same style as [sidiropoulos.github.io](https://sidiropoulos.github.io).
 
@@ -12,9 +12,13 @@ Open `index.html` in a browser to preview it locally.
 
 ## Scenarios
 
-- Their outside or opposite attacks: two blockers (default) or one, taking the line or the cross
-- Their middle attacks: one blocker (default), or two with 4 or 2 helping
-- Free ball: setter from the back row (1) or the front row (2)
+- Their outside or opposite attacks: two blockers (default) or one, taking the line or the cross, with 6 playing double line or double cross
+- Their middle attacks: one blocker (default), or two with the outside helping
+- Their back row attacks, from 1 or from 6
+- Their middle on a slide, and a ball set beyond the antenna
+- Free ball, down ball and setter dump
+- Our setter digs the first ball: who sets
+- Hitter cover when we attack from 4 or from 2
 
 Each scenario has its own link, for example `#outside-double-line` or `#free-back`, so one can be sent to the team.
 
