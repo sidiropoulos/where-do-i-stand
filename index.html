@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where do I stand? · Team defence</title>
+  <meta name="description" content="An interactive playbook for our team defence: where each of the six stands against every attack, and on free balls.">
+  <meta property="og:title" content="Where do I stand?">
+  <meta property="og:description" content="Our team defence, one scenario at a time.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow">Team defence · playbook</p>
+    <h1>Where do I stand?</h1>
+    <p class="lede">Pick what the other side is doing and watch the six of us move. Tap a player to read their job. When it starts to feel obvious, switch to the quiz.</p>
+  </section>
+
+  <section class="board" id="board">
+
+    <div class="ctl">
+      <div class="row">
+        <span class="lab">Mode</span>
+        <div class="seg" role="group" aria-label="Mode" data-key="mode">
+          <button type="button" data-v="learn">Learn</button>
+          <button type="button" data-v="quiz">Quiz</button>
+        </div>
+      </div>
+
+      <div id="ctl-learn">
+        <div class="row">
+          <span class="lab">They attack</span>
+          <div class="seg" role="group" aria-label="Where they attack from" data-key="from">
+            <button type="button" data-v="outside">Outside</button>
+            <button type="button" data-v="middle">Middle</button>
+            <button type="button" data-v="opposite">Opposite</button>
+            <button type="button" data-v="free">Free ball</button>
+          </div>
+        </div>
+        <div class="row" data-for="pin">
+          <span class="lab">We block with</span>
+          <div class="seg" role="group" aria-label="Number of blockers" data-key="n">
+            <button type="button" data-v="double">Two</button>
+            <button type="button" data-v="single">One</button>
+          </div>
+        </div>
+        <div class="row" data-for="pin">
+          <span class="lab">Block takes</span>
+          <div class="seg" role="group" aria-label="What the block takes away" data-key="take">
+            <button type="button" data-v="line">Line</button>
+            <button type="button" data-v="cross">Cross</button>
+          </div>
+        </div>
+        <div class="row" data-for="middle">
+          <span class="lab">We block with</span>
+          <div class="seg" role="group" aria-label="Number of blockers on the middle" data-key="mid">
+            <button type="button" data-v="single">One</button>
+            <button type="button" data-v="with4">Two, 4 helps</button>
+            <button type="button" data-v="with2">Two, 2 helps</button>
+          </div>
+        </div>
+        <div class="row" data-for="free">
+          <span class="lab">Our setter is</span>
+          <div class="seg" role="group" aria-label="Where our setter comes from" data-key="setter">
+            <button type="button" data-v="back">Back row (1)</button>
+            <button type="button" data-v="front">Front row (2)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ctl-quiz" hidden>
+        <div class="row">
+          <span class="lab">I play</span>
+          <div class="seg" role="group" aria-label="The position you want to be asked about" data-key="role">
+            <button type="button" data-v="any">Any</button>
+            <button type="button" data-v="p4">4</button>
+            <button type="button" data-v="m">M</button>
+            <button type="button" data-v="p2">2</button>
+            <button type="button" data-v="l">L</button>
+            <button type="button" data-v="p6">6</button>
+            <button type="button" data-v="p1">1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="court">
+      <div class="stage">
+        <svg id="court" viewBox="0 0 240 300" role="img" aria-label="Our half of the court seen from behind our end line, with the net and part of the opponent's side at the top."></svg>
+      </div>
+      <p class="cap"><span id="hint">net at the top · we are below it</span><button type="button" id="replay">↺ replay from base</button></p>
+    </div>
+
+    <div class="notes" aria-live="polite">
+      <h2 id="title"></h2>
+      <p class="rule" id="rule"></p>
+      <ol class="jobs" id="jobs"></ol>
+      <div id="quiz" hidden>
+        <p class="ask" id="ask"></p>
+        <p class="verdict" id="verdict"></p>
+        <p class="qfoot"><button type="button" class="go" id="next" hidden>Next one →</button><span id="tally"></span></p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="group">
+    <header class="ghead"><h2>House rules</h2><p>the short version</p></header>
+    <div class="cards three">
+      <article class="card">
+        <h3>On the pins: two</h3>
+        <p>Against their outside and their opposite we block with two. One blocker only when the middle cannot make it. Either way the block takes the line or the cross, and the defence fills what is left open.</p>
+      </article>
+      <article class="card">
+        <h3>In the middle: one</h3>
+        <p>Against their middle we mostly block with one. The pins come off the net to the 3 m line and the back row digs around the block.</p>
+      </article>
+      <article class="card">
+        <h3>Free ball</h3>
+        <p>6 always stays long. The libero cuts in. 2 (or 1) covers short for the setter, 4 waits wide on the 3 m line, and the middle stands in the middle of it.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Positions are where you start. Then read the hitter.</span>
+  <span class="strip" aria-hidden="true"><i class="c-sage"></i><i class="c-aegean"></i><i class="c-peach"></i><i class="c-straw"></i><i class="c-lilac"></i></span>
+</footer>
+
+<script src="assets/court.js"></script>
+</body>
+</html>
